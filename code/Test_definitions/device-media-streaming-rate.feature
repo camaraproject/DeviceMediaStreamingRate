@@ -41,7 +41,7 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the response header "Content-Type" is "application/json"
     And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response body complies with the OAS schema at "#/components/schemas/DeviceMediaStreamingRateResponse"
-    And the response property "$.maxDownstreamMediaRate.value" is an integer greater than or equal to 0
+    And the response property "$.maxDownstreamMediaRate.value" is an integer between 0 and 1024 inclusive
     And the response property "$.maxDownstreamMediaRate.unit" is one of "bps", "kbps", "Mbps", "Gbps" or "Tbps"
     And the response property "$.device", if present, contains a single device identifier that was included in the request
 
@@ -54,7 +54,7 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the response header "Content-Type" is "application/json"
     And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response body complies with the OAS schema at "#/components/schemas/DeviceMediaStreamingRateResponse"
-    And the response property "$.maxDownstreamMediaRate.value" is an integer greater than or equal to 0
+    And the response property "$.maxDownstreamMediaRate.value" is an integer between 0 and 1024 inclusive
     And the response property "$.maxDownstreamMediaRate.unit" is one of "bps", "kbps", "Mbps", "Gbps" or "Tbps"
     And the response property "$.device" is not present
 
