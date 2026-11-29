@@ -111,6 +111,19 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
       | $.unknownProperty        |
       | $.device.unknownProperty |
 
+  @device_media_streaming_rate_400.4_invalid_x-correlator
+  Scenario: Invalid x-correlator header
+    Given the header "Authorization" is set to a valid access token which does not identify a single device
+    And the request body property "$.device" is set to a valid device supported by the implementation
+    And the header "x-correlator" does not comply with the OAS schema at "#/components/schemas/XCorrelator"
+    When the request "retrieveMaximumDownstreamMediaRate" is sent
+    Then the response status code is 400
+    And the response header "Content-Type" is "application/json"
+    And the response header "x-correlator", if present, does not have the same invalid value as the request header "x-correlator"
+    And the response property "$.status" is 400
+    And the response property "$.code" is "INVALID_ARGUMENT"
+    And the response property "$.message" contains a user friendly text
+
   ##########################
   # Device identifier errors (Commonalities C01)
   ##########################
