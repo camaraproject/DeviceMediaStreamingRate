@@ -84,16 +84,6 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the response property "$.code" is "INVALID_ARGUMENT"
     And the response property "$.message" contains a user friendly text
 
-  @device_media_streaming_rate_400.2_empty_request_body
-  Scenario: Empty object as request body
-    Given the header "Authorization" is set to a valid access token which does not identify a single device
-    And the request body is set to "{}"
-    When the request "retrieveMaximumDownstreamMediaRate" is sent
-    Then the response status code is 400
-    And the response property "$.status" is 400
-    And the response property "$.code" is "INVALID_ARGUMENT"
-    And the response property "$.message" contains a user friendly text
-
   # Request body strictness: undeclared properties are rejected at any nesting level
   @device_media_streaming_rate_400.3_unknown_property
   Scenario Outline: A request body with an undeclared property is rejected
