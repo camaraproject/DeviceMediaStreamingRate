@@ -80,6 +80,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body is not included
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 400
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 400
     And the response property "$.code" is "INVALID_ARGUMENT"
     And the response property "$.message" contains a user friendly text
@@ -102,6 +104,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "<property>" is set to "x"
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 400
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 400
     And the response property "$.code" is "INVALID_ARGUMENT"
     And the response property "$.message" contains a user friendly text
@@ -121,6 +125,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "$.device" is set to: {}
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 400
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 400
     And the response property "$.code" is "INVALID_ARGUMENT"
     And the response property "$.message" contains a user friendly text
@@ -131,6 +137,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "<device_identifier>" does not comply with the OAS schema at "<oas_spec_schema>"
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 400
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 400
     And the response property "$.code" is "INVALID_ARGUMENT"
     And the response property "$.message" contains a user friendly text
@@ -149,6 +157,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "$.device" is compliant with the schema but does not identify a valid device
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 404
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 404
     And the response property "$.code" is "IDENTIFIER_NOT_FOUND"
     And the response property "$.message" contains a user friendly text
@@ -159,6 +169,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "$.device" is set to a valid device
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 422
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 422
     And the response property "$.code" is "UNNECESSARY_IDENTIFIER"
     And the response property "$.message" contains a user-friendly text
@@ -169,6 +181,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "$.device" is not included
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 422
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 422
     And the response property "$.code" is "MISSING_IDENTIFIER"
     And the response property "$.message" contains a user-friendly text
@@ -180,6 +194,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "$.device" only includes device identifiers not supported by the implementation
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 422
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 422
     And the response property "$.code" is "UNSUPPORTED_IDENTIFIER"
     And the response property "$.message" contains a user-friendly text
@@ -191,6 +207,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And a valid device, identified by the token or provided in the request body, for which the service is not applicable
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 422
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 422
     And the response property "$.code" is "SERVICE_NOT_APPLICABLE"
     And the response property "$.message" contains a user-friendly text
@@ -205,6 +223,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "$.device" is set to a valid device supported by the implementation
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 401
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 401
     And the response property "$.code" is "UNAUTHENTICATED"
     And the response property "$.message" contains a user friendly text
@@ -215,6 +235,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "$.device" is set to a valid device supported by the implementation
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 401
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 401
     And the response property "$.code" is "UNAUTHENTICATED"
     And the response property "$.message" contains a user friendly text
@@ -225,6 +247,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "$.device" is set to a valid device supported by the implementation
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 401
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 401
     And the response property "$.code" is "UNAUTHENTICATED"
     And the response property "$.message" contains a user friendly text
@@ -239,6 +263,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the request body property "$.device" is set to a valid device supported by the implementation
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 403
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 403
     And the response property "$.code" is "PERMISSION_DENIED"
     And the response property "$.message" contains a user friendly text
@@ -255,6 +281,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the threshold of requests has been reached
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 429
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 429
     And the response property "$.code" is "TOO_MANY_REQUESTS"
     And the response property "$.message" contains a user friendly text
@@ -267,6 +295,8 @@ Feature: CAMARA Device Media Streaming Rate API, vwip - Operation retrieveMaximu
     And the business quota for the API consumer has been exceeded
     When the request "retrieveMaximumDownstreamMediaRate" is sent
     Then the response status code is 429
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
     And the response property "$.status" is 429
     And the response property "$.code" is "QUOTA_EXCEEDED"
     And the response property "$.message" contains a user friendly text
